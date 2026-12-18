@@ -150,6 +150,15 @@ if(searchCamera){
  searchCamera.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();toggleTheme();},true);
  searchCamera.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopImmediatePropagation();toggleTheme();}},true);
 }
+// Warm the opposite theme's HTTP cache without executing its scripts.
+window.addEventListener('load',()=>{
+ const warm=()=>{
+  const target=(document.documentElement.dataset.dmTheme==='dark'?'/tradutor/claro.html':'/tradutor/index.html')+location.search;
+  fetch(target,{cache:'default',credentials:'same-origin'}).then(r=>{if(r.ok)return r.arrayBuffer();}).catch(()=>{});
+ };
+ if(typeof requestIdleCallback==='function')requestIdleCallback(warm,{timeout:2000});
+ else setTimeout(warm,300);
+},{once:true});
 // Native screen wake lock after the first gesture, when supported
 let requestedByUser=false,pending=false,sentinel=null;
 async function acquireWakeLock(){
@@ -405,7 +414,7 @@ g-full-page-view.dm-language-picker-active .language-list{position:static!import
 g-full-page-view.dm-language-picker-active .language_list_tl_list{position:absolute!important;top:56px!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;z-index:2!important}
 </style><script id="dm-version-check">
 (()=>{
-const VERSION="1.0.13";
+const VERSION="1.0.14";
 let busy=false;
 function newer(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
 async function check(auto){

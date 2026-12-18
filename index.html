@@ -24,7 +24,11 @@
 <script>
   document.documentElement.classList.add("loading");
   const modoAtivo = sessionStorage.getItem("modoSecreto") === "1";
-  if (!modoAtivo) {
+  const modoTradutor = sessionStorage.getItem("dmTranslatorEntry") === "1";
+  if (modoTradutor) {
+    sessionStorage.removeItem("dmTranslatorEntry");
+    location.replace("/tradutor/index.html");
+  } else if (!modoAtivo) {
     location.replace("https://www.google.com/imghp");
   } else {
     sessionStorage.removeItem("modoSecreto");
